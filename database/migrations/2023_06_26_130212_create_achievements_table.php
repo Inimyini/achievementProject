@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('achievements', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('achievement_name', 100);
+            $table->string('achievement_description', 100);
+            $table->string('image_url', 10000);
         });
     }
 
