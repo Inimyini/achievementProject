@@ -11,7 +11,7 @@ class UserController extends Controller
     public function index()
     {
         $users = User::all();
-        
+
         return response()->json($users, 200);
     }
 
@@ -24,10 +24,10 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate($request[], [
-        'achievement_name' => 'required',
-        'achievement_description' => 'required',
-        'image_url' => 'required|ulid',
+        $request->validate([
+            'achievement_name' => 'required',
+            'achievement_description' => 'required',
+            'image_url' => 'required',
         ]);
         $user = User::create($request->all());
 
@@ -45,17 +45,18 @@ class UserController extends Controller
 
     public function update($id, Request $request)
     {
-        $request->validate($request[], [
-        'achievement_name' => 'required',
-        'achievement_description' => 'required',
-        'image_url' => 'required|ulid',
+        $request->validate([
+            'achievement_name' => 'required',
+            'achievement_description' => 'required',
+            'image_url' => 'required',
         ]);
+        
         $user = User::findOrFail($id);
         $user->update($request->all());
 
         return response()->json($user, 200);
     }
-    
+
 
     public function award($userid, $achievementid)
     {

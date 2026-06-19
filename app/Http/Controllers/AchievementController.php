@@ -23,10 +23,10 @@ class AchievementController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate($request[], [
+        $request->validate([
         'achievement_name' => 'required',
         'achievement_description' => 'required',
-        'image_url' => 'required|ulid',
+        'image_url' => 'required',
         ]);
 
         $achievement = Achievement::create($request->all());
@@ -43,10 +43,10 @@ class AchievementController extends Controller
     }
     public function update($id, Request $request)
     {
-        $request->validate($request[], [
+        $request->validate([
         'achievement_name' => 'required',
         'achievement_description' => 'required',
-        'image_url' => 'required|ulid',
+        'image_url' => 'required',
         ]);
 
         $achievement = Achievement::findOrFail($id);
